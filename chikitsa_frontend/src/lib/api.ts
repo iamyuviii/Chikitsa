@@ -224,6 +224,18 @@ export const appointmentsAPI = {
 export const chatbotAPI = {
   sendMessage: (message: string, conversationId?: string) =>
     api.post('/chatbot/chat/', { message, conversation_id: conversationId }),
+
+  analyzeSymptoms: (symptoms: string) =>
+    api.post('/chatbot/symptoms/', { symptoms }),
+
+  analyzePrescription: (prescriptionText: string, conversationId?: string) =>
+    api.post('/chatbot/prescription/', {
+      prescription_text: prescriptionText,
+      conversation_id: conversationId,
+    }),
+
+  getVisitSummary: (conversationId: string) =>
+    api.post('/chatbot/visit-summary/', { conversation_id: conversationId }),
 }
 
 export const analyticsAPI = {

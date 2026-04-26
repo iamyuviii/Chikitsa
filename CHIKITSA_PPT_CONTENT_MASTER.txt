@@ -1,0 +1,593 @@
+CHIKITSA PROJECT PPT MASTER CONTENT
+Date: 2026-04-27
+Purpose: Ready-to-use content for building a complete project presentation.
+
+====================================================================
+1) EXECUTIVE SUMMARY (USE FOR ABSTRACT / INTRO)
+====================================================================
+Chikitsa is an AI-enabled healthcare platform that combines:
+- Intelligent medical assistant capabilities (chat, symptom triage, prescription analysis, visit prep summary)
+- Doctor discovery and appointment booking
+- Patient and doctor dashboards
+- Notification and review workflows
+- Role-based authentication and protected routes
+
+The system is built as a full-stack application:
+- Frontend: React + TypeScript + Vite + Tailwind CSS
+- Backend: Django + Django REST Framework + JWT auth
+- AI Layer: LangChain + Groq (Llama 3.3 70B)
+- Database: SQLite (default/dev) with PostgreSQL support (Docker setup)
+
+====================================================================
+2) PROJECT INDEX (WHOLE PROJECT MAP)
+====================================================================
+Root:
+- README.md: high-level product and setup
+- CHIKITSA.md: project narrative and AI journey
+- docker-compose.yml: full multi-service local stack
+- chikitsa_ppt.py / chikitsa_ppt_v2.py: presentation generation scripts
+
+Backend (chikitsa_backend):
+- config/settings: env-specific settings (base/dev/prod/testing)
+- apps/core: base models, permissions, middleware, throttles, pagination, utils
+- apps/users: custom user model, auth/profile/password flows
+- apps/doctors: specialties, doctor profiles, schedules, leaves, reviews
+- apps/appointments: booking lifecycle, payment simulation, cancellation/reschedule/completion
+- apps/chatbot: chat conversation engine + symptom checker + prescription analyzer + visit summary
+- apps/notifications: event-based notification center
+- apps/analytics: patient and doctor dashboard aggregations
+- apps/doctors/management/commands/seed_doctors.py: demo data seeding
+
+Frontend (chikitsa_frontend/src):
+- App.tsx: route map for public, patient, and doctor areas
+- lib/api.ts: centralized Axios client, JWT attach, token refresh, all API methods
+- stores/authStore.ts: persisted auth/session state
+- stores/chatStore.ts: in-memory conversation state
+- pages/Home.tsx: landing and product positioning
+- pages/Doctors.tsx + DoctorDetail.tsx: doctor discovery + booking
+- pages/Appointments.tsx: patient appointment management + reviews
+- pages/Chat.tsx + components/chat/*: AI assistant and specialized AI tools
+- pages/Dashboard.tsx: patient dashboard
+- pages/Notifications.tsx: notification feed + review trigger flow
+- pages/Profile.tsx: patient profile/security settings
+- pages/doctor/*: doctor dashboard, appointments, schedule, profile, pending verification
+
+Legacy:
+- old_code/: previous prototype and exploratory implementation assets
+
+====================================================================
+3) RECOMMENDED PPT STRUCTURE (18 SLIDES)
+====================================================================
+
+SLIDE 1 - TITLE
+On-slide:
+- Chikitsa: AI-Powered Healthcare Assistant Platform
+- Tagline: Healthcare guidance + doctor booking in one system
+Speaker notes:
+- Chikitsa is designed to make healthcare access faster and simpler by combining AI guidance with a real appointment workflow.
+
+SLIDE 2 - PROBLEM STATEMENT
+On-slide:
+- Patients face delays in getting initial guidance
+- Healthcare information is often confusing
+- Appointment booking is fragmented
+- Prescription understanding is difficult for non-medical users
+Speaker notes:
+- The platform addresses early-stage uncertainty and reduces friction from symptom concern to doctor consultation.
+
+SLIDE 3 - SOLUTION OVERVIEW
+On-slide:
+- 24/7 AI medical assistant
+- Symptom triage and urgency guidance
+- Prescription explanation module
+- Doctor search + booking + reviews
+- Notification-driven patient/doctor workflow
+Speaker notes:
+- Chikitsa does not replace doctors. It helps users make better, faster decisions before and between consultations.
+
+SLIDE 4 - PRODUCT OBJECTIVES
+On-slide:
+- Improve access to first-line health guidance
+- Accelerate doctor discovery and booking
+- Improve appointment adherence with notifications
+- Improve visit quality using AI-generated visit briefs
+Speaker notes:
+- The AI layer focuses on actionable, structured outputs and safety disclaimers.
+
+SLIDE 5 - USER ROLES
+On-slide:
+- Patient
+- Doctor
+- Admin (backend/admin endpoints)
+Speaker notes:
+- Patients manage health interactions and appointments.
+- Doctors manage schedules, leaves, appointments, and profile.
+- Admin capabilities include user listing and Django admin-level control.
+
+SLIDE 6 - SYSTEM ARCHITECTURE
+On-slide:
+- React frontend <-> Django REST API <-> AI (LangChain + Groq)
+- Data layer for users, doctors, appointments, conversations, notifications
+Speaker notes:
+- Frontend consumes versioned REST endpoints (/api/v1/*).
+- Backend orchestrates business rules and AI service calls.
+- AI outputs are persisted where needed (conversation and prescription analyses).
+
+SLIDE 7 - TECH STACK
+On-slide:
+Frontend:
+- React 18, TypeScript, Vite
+- Tailwind CSS, Framer Motion
+- TanStack Query, Zustand, Axios
+Backend:
+- Django 5, Django REST Framework
+- JWT auth (SimpleJWT), dj-rest-auth, allauth
+- django-filter, corsheaders
+AI:
+- LangChain
+- Groq API using Llama 3.3 70B versatile
+Data/Infra:
+- SQLite default, PostgreSQL support
+- Docker + docker-compose
+Speaker notes:
+- The stack is optimized for developer speed, modularity, and cloud-readiness.
+
+SLIDE 8 - AUTHENTICATION AND ACCESS CONTROL
+On-slide:
+- Email-based custom user model
+- JWT access + refresh tokens
+- Frontend interceptor auto-refreshes token on 401
+- Role-based route protection
+- Optional doctor verification gate (env-driven)
+Speaker notes:
+- Security controls include login throttling and role checks.
+- Doctor verification can be toggled via REQUIRE_DOCTOR_VERIFICATION.
+
+SLIDE 9 - PATIENT FLOW (END-TO-END)
+On-slide:
+1. Register/Login as patient
+2. Search doctor (specialty/city/search)
+3. Check real-time availability
+4. Book slot + optional symptoms
+5. Payment simulation confirms appointment
+6. Receive notifications
+7. Attend, review doctor, track history in dashboard
+Speaker notes:
+- This is a complete transactional flow from discovery to post-consultation feedback.
+
+SLIDE 10 - DOCTOR FLOW (END-TO-END)
+On-slide:
+1. Register as doctor
+2. Doctor profile creation with specialty and clinic details
+3. Manage weekly schedules and leave periods
+4. Confirm/cancel/complete appointments
+5. Add consultation notes, diagnosis, prescription
+6. Monitor analytics and reviews
+Speaker notes:
+- The doctor console supports day-to-day operational management.
+
+SLIDE 11 - APPOINTMENT ENGINE
+On-slide:
+- Slot conflict prevention for pending/confirmed appointments
+- Validation checks:
+  - no past booking
+  - max 90-day future window
+  - doctor schedule availability
+  - leave conflict detection
+- Lifecycle actions:
+  - create, confirm, reschedule, cancel, complete, pay
+Speaker notes:
+- The backend enforces strict booking rules to preserve consistency and avoid double bookings.
+
+SLIDE 12 - NOTIFICATION AND DASHBOARD INTELLIGENCE
+On-slide:
+- Notification types: booked, confirmed, cancelled, completed, reminders, system
+- Patient dashboard: total/upcoming/completed/cancelled + upcoming preview
+- Doctor dashboard: appointments, earnings, ratings, trends, recent reviews
+Speaker notes:
+- Analytics are computed in real time from transactional data.
+
+SLIDE 13 - AI BOT: CORE CHAT WORKING
+On-slide:
+Bot pipeline:
+1. Accept user message
+2. Find/create conversation session
+3. Save user message
+4. Run medical relevance guardrail (YES/NO classifier prompt)
+5. If off-topic: return health-only redirection response
+6. If relevant: compose system prompt + optional user context + history
+7. Invoke LLM and return response
+8. Save assistant message metadata (tokens, latency, model, guardrail flag)
+Speaker notes:
+- Chat supports anonymous and authenticated usage.
+- Conversation history and metadata are stored for continuity and observability.
+
+SLIDE 14 - AI FEATURE 1: SYMPTOM CHECKER + TRIAGE
+On-slide:
+- Input: free-text symptom description
+- Output (structured JSON):
+  - severity
+  - severity explanation
+  - possible conditions
+  - recommended specialty
+  - urgency class
+  - urgency message
+  - red flags
+  - immediate steps
+  - lifestyle tips
+Speaker notes:
+- The model is prompted to be conservative and escalate in uncertain cases.
+
+SLIDE 15 - AI FEATURE 2: PRESCRIPTION ANALYZER
+On-slide:
+- Input: prescription text / medication list
+- Output:
+  - medication purpose
+  - common side effects
+  - important usage notes
+  - warnings
+  - lifestyle advice
+  - questions to ask doctor
+  - plain-language summary
+- Can optionally inject summary into active chat
+Speaker notes:
+- This improves medication literacy and consultation readiness.
+
+SLIDE 16 - AI FEATURE 3: VISIT PREP SUMMARY
+On-slide:
+- Input: conversation ID
+- Output doctor-ready brief:
+  - chief concern
+  - reported/denied symptoms
+  - duration
+  - medications mentioned
+  - red flags
+  - patient questions
+  - sentiment
+  - summary note
+Speaker notes:
+- Designed to compress long chats into a quick clinical snapshot.
+
+SLIDE 17 - SECURITY, RELIABILITY, AND OPERATIONS
+On-slide:
+Security:
+- JWT auth
+- Role-based permissions
+- Login rate throttle
+- Password validation rules
+Reliability:
+- Request logging middleware with request ID and response timing
+- Error fallback responses in AI service
+- Soft-delete model pattern in core entities
+Operations:
+- Dockerized services (frontend/backend/postgres)
+- Environment-driven config
+Speaker notes:
+- The project is modular and deployment-friendly with clear operational boundaries.
+
+SLIDE 18 - RESULTS, LIMITATIONS, ROADMAP
+On-slide:
+Current implementation highlights:
+- Working full-stack healthcare workflow
+- AI chat + 3 specialized AI modules
+- Multi-role dashboards and appointment lifecycle
+Known limitations:
+- Guardrail fail-open behavior if classifier call fails
+- Payment is simulated, not gateway-integrated
+- LLM outputs are generative; no deterministic medical knowledge graph yet
+Roadmap:
+- RAG with medical knowledge base
+- Real payment integration (Stripe/Razorpay)
+- Appointment reminders and queue intelligence
+- Fine-tuned domain models + quality evaluation metrics
+Speaker notes:
+- The current version is strong as a production-style prototype with clear next steps.
+
+====================================================================
+4) DETAILED FEATURE INVENTORY (FOR Q&A SLIDES)
+====================================================================
+
+A) Authentication and User Management
+- Email-first custom user model
+- Role selection at registration: PATIENT / DOCTOR
+- Doctor registration captures specialty/license/clinic/fees
+- Doctor verification behavior controlled by REQUIRE_DOCTOR_VERIFICATION
+- Password reset and change password endpoints
+- Token refresh endpoint
+- Inactivity auto-logout on frontend (~20 minutes)
+
+B) Doctor Discovery and Profiles
+- Specialty listing
+- Doctor search and filtering (specialty, city, fee range, rating, language, experience)
+- Doctor detail page includes ratings, reviews, clinic details
+- Doctor availability endpoint returns open time slots by date
+
+C) Appointment Management
+- Create appointment with optional patient symptoms and notes
+- Prevent double booking using DB constraints + app validation
+- Patient actions: view upcoming/past/cancelled, cancel, reschedule, pay
+- Doctor actions: confirm, cancel, complete
+- Completion supports notes, diagnosis, prescription
+
+D) Reviews
+- Patient can review only completed appointments
+- One review per appointment (one-to-one relation)
+- Doctor rating aggregate auto-updates on new review
+
+E) Notifications
+- User notification center with unread count
+- Mark single or all notifications as read
+- Event-driven notifications for booking lifecycle
+
+F) Analytics
+- Patient dashboard metrics and upcoming preview
+- Doctor dashboard metrics: appointments, earnings, ratings, weekly trend, recent reviews
+
+G) AI Module
+- Conversation model with session tracking and token metadata
+- Medical relevance guardrail before full response generation
+- Symptom triage endpoint
+- Prescription analysis endpoint
+- Visit summary endpoint
+
+====================================================================
+5) API FLOW SUMMARY (HIGH VALUE FOR TECHNICAL AUDIENCE)
+====================================================================
+
+Base path: /api/v1
+
+Auth:
+- /auth/login/
+- /auth/registration/
+- /auth/profile/
+- /auth/profile/change-password/
+- /auth/password/reset/
+- /auth/password/reset/confirm/
+- /auth/token/refresh/
+
+Doctors:
+- /doctors/specialties/
+- /doctors/
+- /doctors/{id}/
+- /doctors/{id}/availability/?date=YYYY-MM-DD
+- /doctors/{id}/reviews/
+- /doctors/{id}/reviews/create/
+- /doctors/me/
+- /doctors/me/schedules/
+- /doctors/me/leaves/
+
+Appointments:
+- /appointments/
+- /appointments/{id}/
+- /appointments/{id}/cancel/
+- /appointments/{id}/reschedule/
+- /appointments/{id}/confirm/
+- /appointments/{id}/complete/
+- /appointments/{id}/payment/
+- /appointments/upcoming/
+- /appointments/past/
+
+Chatbot:
+- /chatbot/chat/
+- /chatbot/symptoms/
+- /chatbot/prescription/
+- /chatbot/visit-summary/
+
+Notifications:
+- /notifications/
+- /notifications/unread-count/
+- /notifications/{id}/read/
+- /notifications/read-all/
+
+Analytics:
+- /analytics/dashboard/patient/
+- /analytics/dashboard/doctor/
+
+Health:
+- /health/
+
+====================================================================
+6) DATABASE / DOMAIN MODEL SNAPSHOT (PPT DIAGRAM CONTENT)
+====================================================================
+
+Core entities:
+- User (roles: PATIENT, DOCTOR, ADMIN)
+- DoctorProfile (one-to-one with User)
+- Specialty
+- DoctorSchedule
+- DoctorLeave
+- Appointment
+- DoctorReview
+- Conversation
+- Message
+- PrescriptionAnalysis
+- Notification
+
+Important relationships:
+- User 1..1 DoctorProfile (for doctors)
+- DoctorProfile 1..N Appointment
+- User(Patient) 1..N Appointment
+- Appointment 1..1 DoctorReview
+- Conversation 1..N Message
+- Conversation 1..N PrescriptionAnalysis (optional linkage)
+- User 1..N Notification
+
+====================================================================
+7) BOT WORKING DEEP DIVE (CAN BE SPLIT INTO MULTIPLE TECH SLIDES)
+====================================================================
+
+Chat response lifecycle:
+- Input: message + optional conversation_id
+- Conversation handling:
+  - if ID exists and valid: use existing
+  - else: create new conversation with session UUID
+- Persistence:
+  - store user message immediately
+- Context construction:
+  - collect ordered history (up to 20, passes recent slice to model)
+  - add optional user context (age/gender if available)
+- Guardrail:
+  - separate deterministic LLM call asks YES/NO for medical relevance
+  - if NO -> return off-topic safe response
+- Main generation:
+  - system medical prompt + context + history + user input
+  - call Groq model through LangChain ChatGroq
+- Output and metadata:
+  - response text
+  - estimated token usage
+  - model name
+  - latency in ms
+  - guardrail_triggered flag
+- Save assistant message and update conversation totals
+
+Specialized AI endpoints:
+- Symptom checker:
+  - strict JSON output schema for triage fields
+- Prescription analyzer:
+  - strict JSON output schema for medication guidance fields
+  - optional chat injection of summary text
+- Visit summary:
+  - transforms conversation history into doctor-readable structured brief
+
+Safety posture:
+- Prompt-level constraints enforce informational guidance and professional consultation reminders
+- Off-topic rejection keeps assistant domain-bounded to healthcare
+- Note: current guardrail is fail-open on classifier errors (good to mention as transparent limitation)
+
+====================================================================
+8) DEMO SCRIPT (LIVE PRESENTATION FLOW)
+====================================================================
+
+Demo order (8-10 minutes):
+1. Home page: explain value proposition and modules
+2. Register/Login as patient
+3. Doctor search page: apply filters and open doctor profile
+4. Book appointment: choose date/slot, submit symptoms
+5. Appointments page: show upcoming list and status
+6. Notifications page: show booking lifecycle notifications
+7. Open AI Chat:
+   - ask general medical question
+   - run Symptom Checker modal
+   - run Prescription Analyzer modal
+   - generate Visit Brief (after 2+ chat turns)
+8. Switch to doctor account:
+   - doctor dashboard metrics
+   - appointments confirmation/completion
+   - schedule and leave management
+9. Return to patient:
+   - show updated status and review submission
+
+====================================================================
+9) DEPLOYMENT AND SETUP CONTENT (FOR ENGINEERING SLIDES)
+====================================================================
+
+Local development:
+Backend:
+- cd chikitsa_backend
+- python -m venv venv
+- pip install -r requirements.txt
+- python manage.py migrate
+- python manage.py runserver
+
+Seed sample doctors:
+- python manage.py seed_doctors
+- creates 10 demo doctors across 8 specialties
+
+Frontend:
+- cd chikitsa_frontend
+- npm install
+- npm run dev
+
+Docker stack:
+- docker-compose up --build
+Services:
+- frontend on 3000
+- backend on 8000
+- postgres on 5432
+
+Key env variables:
+- GROQ_API_KEY
+- CHATBOT_MODEL
+- DATABASE_URL
+- REQUIRE_DOCTOR_VERIFICATION
+- VITE_API_URL
+
+====================================================================
+10) METRICS / KPI IDEAS FOR PRESENTATION
+====================================================================
+
+Suggested KPIs to present (current or future instrumentation):
+- Time to first medical guidance response
+- Booking completion rate
+- Appointment confirmation rate
+- Cancellation rate
+- Review submission rate
+- Notification open/read rate
+- AI module usage split:
+  - chat vs symptoms vs prescription vs visit summary
+- Doctor schedule utilization
+
+====================================================================
+11) TALKING POINTS FOR EVALUATOR / VIVA / INTERVIEW
+====================================================================
+
+Architecture reasoning:
+- Django REST for strong domain modeling and rapid API development
+- React + Query + Zustand for responsive UI and clean state boundaries
+- LangChain + Groq for production-speed LLM integration without self-hosting overhead
+
+Engineering choices:
+- Business validations in serializers and model constraints for data integrity
+- Role-based permissions and route guards for clear access control
+- Modular apps folder for maintainability and scaling
+
+AI design choices:
+- Domain-bounded guardrail before response generation
+- Structured JSON outputs for triage/prescription/summary tasks
+- Persisted chat metadata for observability and analytics
+
+====================================================================
+12) KNOWN LIMITATIONS (TRANSPARENTLY STATE IN PPT)
+====================================================================
+
+- Guardrail currently defaults to allow if classifier fails (fail-open behavior).
+- Payment flow is simulated; not integrated with real gateway yet.
+- Medical outputs are informational and depend on model quality; not a diagnostic tool.
+- No RAG-based factual grounding layer yet.
+- Some dashboard cards contain static placeholders in frontend UX.
+
+====================================================================
+13) FUTURE ROADMAP (FOR CLOSING SLIDE)
+====================================================================
+
+Near term:
+- Integrate real payment gateway
+- Add appointment reminders and queue logic
+- Add richer admin workflow
+
+AI upgrades:
+- Add medical knowledge RAG with vector database
+- Add response evaluation and quality scoring
+- Add multilingual and voice support
+
+Platform upgrades:
+- Production observability dashboards
+- CI/CD and container orchestration
+- Enhanced compliance and audit trail tooling
+
+====================================================================
+14) ONE-LINE PROJECT PITCHES (FOR DIFFERENT AUDIENCES)
+====================================================================
+
+Technical audience:
+- Chikitsa is a full-stack, role-based healthcare platform that combines Django REST workflows with LangChain-powered medical AI tools.
+
+Business audience:
+- Chikitsa reduces patient friction by unifying AI health guidance and doctor appointment management in one product.
+
+Academic/demo audience:
+- Chikitsa demonstrates practical LLM integration in healthcare with safety guardrails, structured AI outputs, and complete booking workflows.
+
+====================================================================
+END OF MASTER CONTENT
+====================================================================

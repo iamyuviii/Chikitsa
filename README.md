@@ -1,8 +1,6 @@
 # 🏥 Chikitsa - AI-Powered Medical Assistant Platform
 
-> **AI-First Healthcare Platform** leveraging LLMs and LangChain for intelligent medical consultation and patient care management.
-
-**🔗 GitHub Repository:** [INSERT_REPOSITORY_LINK_HERE]
+> **AI-First Healthcare Platform** leveraging LLMs and LangChain for intelligent medical consultation, symptom triage, and seamless patient-doctor management.
 
 ![LangChain](https://img.shields.io/badge/LangChain-Powered-purple)
 ![Groq](https://img.shields.io/badge/Groq-LLM-orange)
@@ -72,7 +70,6 @@ llm = ChatGroq(
 ┌─────────────────────────────────────────────────────────────────┐
 │                    CHIKITSA AI PLATFORM                         │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
 │  ┌──────────┐      ┌──────────┐      ┌────────────────────┐   │
 │  │  React   │◄────►│  Django  │◄────►│  LangChain + Groq  │   │
 │  │ Frontend │      │   API    │      │    (Llama 3.3)     │   │
@@ -80,30 +77,43 @@ llm = ChatGroq(
 │                          │                                      │
 │                          ▼                                      │
 │              ┌──────────────────────┐                           │
-│              │  PostgreSQL Database │                           │
+│              │  Relational Database │                           │
 │              └──────────────────────┘                           │
-│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## 🚀 Quick Start
+---
 
-### Backend Setup
+## 🚀 Quick Start & Setup
+
+### 1. Backend Setup
 ```bash
 cd chikitsa_backend
 python -m venv venv
-source venv/bin/activate
+source venv/Scripts/activate  # Or `venv/bin/activate` on Mac/Linux
 pip install -r requirements.txt
 
-# Set environment variables
-export GROQ_API_KEY="your_groq_api_key"
-export DATABASE_URL="postgresql://user:pass@localhost/chikitsa"
+# Set environment variables in .env
+# CHATBOT_MODEL=llama-3.3-70b-versatile
+# GROQ_API_KEY=your_groq_api_key_here
 
 python manage.py migrate
+```
+
+### 2. Seeding Demo Data (New!)
+Populate the database instantly with verified doctors, clinics, and schedules to test the platform.
+```bash
+python manage.py seed_doctors
+```
+*This creates 10 doctors across 8 specialties (Cardiology, Neurology, etc.) with full weekly schedules. Default login for seeded doctors is `Doctor@123`.*
+
+### 3. Run the Servers
+**Backend:**
+```bash
 python manage.py runserver
 ```
 
-### Frontend Setup
+**Frontend:**
 ```bash
 cd chikitsa_frontend
 npm install
@@ -199,5 +209,4 @@ MIT License
 Contributions are welcome! This project showcases modern LLM application development practices.
 
 ---
-
-**Built with** ❤️ **using LangChain, Groq, Django, and React**
+**Built with ❤️ using LangChain, Groq, Django, and React**
